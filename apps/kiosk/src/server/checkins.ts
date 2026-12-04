@@ -4,7 +4,7 @@ import * as schema from "@/db/schema";
 import type { FleetSeat, SeatConflict, Upload, UploadResult } from "@/lib/sync-api";
 
 // Works with postgres-js in production and PGlite in tests.
-type DB = PgDatabase<PgQueryResultHKT, typeof schema>;
+export type DB = PgDatabase<PgQueryResultHKT, typeof schema>;
 
 const { kioskCheckins: checkins, kioskSeats: seats } = schema;
 
