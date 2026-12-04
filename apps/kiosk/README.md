@@ -44,6 +44,7 @@ A "fleet" is one browser, so visitors never see each other's check-ins. Without 
 - `src/lib/i18n.ts`: English and French strings. A test checks that both have the same keys.
 - `src/lib/outbox.ts` and `src/components/useKioskSync.ts`: the IndexedDB outbox and the upload loop.
 - `src/server/checkins.ts`: idempotent saves and conflict detection. Its tests run the real migration on PGlite, an in-process Postgres.
+- `src/app/api/keep-alive/route.ts` and `vercel.json`: Vercel Cron calls this twice a day to run a small query, so the free Supabase project (shared by every app) is never idle long enough to be paused. Set `CRON_SECRET` on the Vercel project to lock it to Vercel's scheduler.
 
 ## Run it
 
